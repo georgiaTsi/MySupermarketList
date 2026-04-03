@@ -6,7 +6,7 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import android.provider.BaseColumns
 
-class SupermarketDatabaseHelper(private val mainActivity: MainActivity) {
+class SupermarketDatabaseHelper(mainActivity: MainActivity) {
 
     val dbHelper = SupermarketDbHelper(mainActivity)
 
@@ -74,10 +74,6 @@ class SupermarketDatabaseHelper(private val mainActivity: MainActivity) {
         )
 
         dbHelper.writableDatabase.execSQL(query)
-    }
-
-    fun dropDatabase(){
-        SQLiteDatabase.deleteDatabase(mainActivity.getDatabasePath(SupermarketDbHelper.DATABASE_NAME))
     }
 
     object SupermarketList {
