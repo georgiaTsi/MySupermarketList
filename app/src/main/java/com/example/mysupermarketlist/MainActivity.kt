@@ -1,6 +1,6 @@
 package com.example.mysupermarketlist
 
-import MainScreen
+import SupermarketListScreen
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -15,7 +15,7 @@ class MainActivity : ComponentActivity() {
         databaseHelper = SupermarketDatabaseHelper(this)
 
         setContent {
-            MainScreen(databaseHelper)
+            AppNavigation()
         }
     }
 
@@ -23,4 +23,11 @@ class MainActivity : ComponentActivity() {
         databaseHelper.dbHelper.close()
         super.onDestroy()
     }
+}
+
+
+sealed class Screen(val route: String) {
+    object Main : Screen("main")
+    object Food : Screen("food")
+    object Supermarket : Screen("supermarket")
 }

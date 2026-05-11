@@ -6,9 +6,9 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import android.provider.BaseColumns
 
-class SupermarketDatabaseHelper(mainActivity: MainActivity) {
+class SupermarketDatabaseHelper(private val context: Context) {
 
-    val dbHelper = SupermarketDbHelper(mainActivity)
+    val dbHelper = SupermarketDbHelper(context)
 
     fun addToDatabase(title: String, isOther: Boolean){
         //Gets the data repository in write mode
@@ -18,7 +18,7 @@ class SupermarketDatabaseHelper(mainActivity: MainActivity) {
         val values = ContentValues().apply {
             put(SupermarketList.SupermarketEntry.COLUMMN_NAME_TITLE, title)
             put(SupermarketList.SupermarketEntry.COLUMN_NAME_ISCHECKED, false)
-            put(SupermarketList.SupermarketEntry.COLUMN_NAME_ISFIRST, isOther)
+            put(SupermarketList.SupermarketEntry.COLUMN_NAME_ISFIRST, if (isOther) 1 else 0)
         }
 
         //Insert the new row, returning the primary key value of the new row
@@ -28,12 +28,23 @@ class SupermarketDatabaseHelper(mainActivity: MainActivity) {
     fun readFromDatabase() : MutableList<ListAdapter.ListItem> {
         val db = dbHelper.readableDatabase
 
-        val cursor = db.rawQuery("SELECT * FROM " + SupermarketList.SupermarketEntry.TABLE_NAME + " WHERE " + SupermarketList.SupermarketEntry.COLUMN_NAME_ISFIRST + " =true", null)
+        val cursor = db.query(
+            SupermarketList.SupermarketEntry.TABLE_NAME,
+            null,
+            "${SupermarketList.SupermarketEntry.COLUMN_NAME_ISFIRST} = ?",
+            arrayOf("1"),
+            null,
+            null,
+            null
+        )
+
+        val titleIndex = cursor.getColumnIndexOrThrow(SupermarketList.SupermarketEntry.COLUMMN_NAME_TITLE)
+        val checkedIndex = cursor.getColumnIndexOrThrow(SupermarketList.SupermarketEntry.COLUMN_NAME_ISCHECKED)
 
         val items = mutableListOf<ListAdapter.ListItem>()
         while(cursor.moveToNext()){
-            val title: String = cursor.getString(0)
-            val isChecked: Boolean = java.lang.Boolean.valueOf(cursor.getString(1))
+            val title: String = cursor.getString(titleIndex)
+            val isChecked = cursor.getInt(checkedIndex) == 1
 
             items.add(ListAdapter.ListItem(title, isChecked))
         }
@@ -45,12 +56,24 @@ class SupermarketDatabaseHelper(mainActivity: MainActivity) {
     fun readFromDatabaseOther() : MutableList<ListAdapter.ListItem> {
         val db = dbHelper.readableDatabase
 
-        val cursor = db.rawQuery("SELECT * FROM " + SupermarketList.SupermarketEntry.TABLE_NAME + " WHERE " + SupermarketList.SupermarketEntry.COLUMN_NAME_ISFIRST + " =false", null)
+        val cursor = db.query(
+            SupermarketList.SupermarketEntry.TABLE_NAME,
+            null,
+            "${SupermarketList.SupermarketEntry.COLUMN_NAME_ISFIRST} = ?",
+            arrayOf("0"),
+            null,
+            null,
+            null
+        )
 
         val items = mutableListOf<ListAdapter.ListItem>()
+
+        val titleIndex = cursor.getColumnIndexOrThrow(SupermarketList.SupermarketEntry.COLUMMN_NAME_TITLE)
+        val checkedIndex = cursor.getColumnIndexOrThrow(SupermarketList.SupermarketEntry.COLUMN_NAME_ISCHECKED)
+
         while(cursor.moveToNext()){
-            val title: String = cursor.getString(0)
-            val isChecked: Boolean = java.lang.Boolean.valueOf(cursor.getString(1))
+            val title: String = cursor.getString(titleIndex)
+            val isChecked = cursor.getInt(checkedIndex) == 1
 
             items.add(ListAdapter.ListItem(title, isChecked))
         }
@@ -60,20 +83,28 @@ class SupermarketDatabaseHelper(mainActivity: MainActivity) {
     }
 
     fun deleteFromDatabase(){
-        val query = java.lang.String.format(
-            "DELETE FROM ${SupermarketList.SupermarketEntry.TABLE_NAME} WHERE ${SupermarketList.SupermarketEntry.COLUMN_NAME_ISCHECKED} = '" + true + "'"
-        )
+        val db = dbHelper.writableDatabase
 
-        dbHelper.readableDatabase.execSQL(query)
+        db.delete(
+            SupermarketList.SupermarketEntry.TABLE_NAME,
+            "${SupermarketList.SupermarketEntry.COLUMN_NAME_ISCHECKED} = ?",
+            arrayOf("1") // true = 1 στο SQLite
+        )
     }
 
     fun updateDatabase(item: ListAdapter.ListItem){
-        val query = java.lang.String.format(
-            "UPDATE ${SupermarketList.SupermarketEntry.TABLE_NAME} SET ${SupermarketList.SupermarketEntry.COLUMN_NAME_ISCHECKED} = '%b' WHERE ${SupermarketList.SupermarketEntry.COLUMMN_NAME_TITLE} = '${item.title}'",
-            item.isChecked
-        )
+        val db = dbHelper.writableDatabase
 
-        dbHelper.writableDatabase.execSQL(query)
+        val values = ContentValues().apply {
+            put(SupermarketList.SupermarketEntry.COLUMN_NAME_ISCHECKED, item.isChecked)
+        }
+
+        db.update(
+            SupermarketList.SupermarketEntry.TABLE_NAME,
+            values,
+            "${SupermarketList.SupermarketEntry.COLUMMN_NAME_TITLE} = ?",
+            arrayOf(item.title)
+        )
     }
 
     object SupermarketList {
