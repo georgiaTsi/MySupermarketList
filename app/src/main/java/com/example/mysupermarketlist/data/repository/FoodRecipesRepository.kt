@@ -4,6 +4,9 @@ import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.example.mysupermarketlist.data.model.Recipe
+import com.example.mysupermarketlist.data.model.RecipeRaw
+import com.example.mysupermarketlist.data.model.StepItem
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 
@@ -26,26 +29,4 @@ class FoodRecipesRepository(private val context: Context) {
             )
         }
     }
-
 }
-
-data class Recipe(
-    val title: String,
-    val subtitle: String? = null,
-    val ingredients: List<String>,
-    val steps: List<StepItem>
-)
-
-class StepItem(
-    val text: String,
-    isChecked: Boolean = false
-) {
-    var isChecked by mutableStateOf(isChecked)
-}
-
-data class RecipeRaw(
-    val title: String,
-    val subtitle: String?,
-    val ingredients: List<String>,
-    val steps: List<String>
-)

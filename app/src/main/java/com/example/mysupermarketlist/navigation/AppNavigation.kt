@@ -67,8 +67,11 @@ fun AppNavigation() {
 
             val recipe = viewModel.recipes.find { it.title == title }
 
-            recipe?.let {
-                FoodDetailScreen(recipe = it, viewModel = viewModel)
+            recipe?.let { selectedRecipe ->
+                FoodDetailScreen(
+                    recipe = selectedRecipe,
+                    viewModel = viewModel
+                )
             }
         }
     }
