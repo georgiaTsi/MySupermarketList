@@ -19,7 +19,8 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun AddItemDialog(
     onDismiss: () -> Unit,
-    onAdd: (String, Boolean) -> Unit
+    onAdd: (String, Boolean) -> Unit,
+    isOtherVisible: Boolean
 ) {
     var text by remember { mutableStateOf("") }
     var isOther by remember { mutableStateOf(false) }
@@ -36,14 +37,16 @@ fun AddItemDialog(
                     singleLine = true
                 )
 
-                Row(
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Checkbox(
-                        checked = isOther,
-                        onCheckedChange = { isOther = it }
-                    )
-                    Text("Άλλα")
+                if (isOtherVisible) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Checkbox(
+                            checked = isOther,
+                            onCheckedChange = { isOther = it }
+                        )
+                        Text("Άλλα")
+                    }
                 }
             }
         },

@@ -18,7 +18,8 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun MainScreen(
     onFoodClick: () -> Unit,
-    onSupermarketClick: () -> Unit) {
+    onSupermarketClick: () -> Unit,
+    onToDoClick: () -> Unit) {
 
     Column(
         modifier = Modifier
@@ -46,6 +47,17 @@ fun MainScreen(
         ) {
             Box(modifier = Modifier.padding(32.dp)) {
                 Text("Supermarket", fontSize = 20.sp)
+            }
+        }
+
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { onToDoClick() },
+            elevation = CardDefaults.cardElevation(8.dp)
+        ) {
+            Box(modifier = Modifier.padding(32.dp)) {
+                Text("To Do", fontSize = 20.sp)
             }
         }
     }

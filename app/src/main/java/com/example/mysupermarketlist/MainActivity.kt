@@ -33,4 +33,5 @@ sealed class Screen(val route: String) {
     object Supermarket : Screen("supermarket")
     object FoodList : Screen("food_list")
     object FoodDetail : Screen("food_detail")
+    object ToDo : Screen("to_do")
 }

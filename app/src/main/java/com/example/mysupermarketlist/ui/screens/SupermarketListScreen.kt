@@ -29,7 +29,11 @@ fun SupermarketListScreen(viewModel: SupermarketListViewModel) {
         Column {
             ItemsList(
                 items = firstList,
-                onClick = { viewModel.updateItem(it) }
+                onClick = { item ->
+                    viewModel.updateItem(
+                        item.copy(isChecked = !item.isChecked)
+                    )
+                }
             )
 
             OtherHeader(
@@ -40,7 +44,11 @@ fun SupermarketListScreen(viewModel: SupermarketListViewModel) {
             if (isOtherTabOpen) {
                 ItemsList(
                     items = secondList,
-                    onClick = { viewModel.updateItem(it) }
+                    onClick = { item ->
+                        viewModel.updateItem(
+                            item.copy(isChecked = !item.isChecked)
+                        )
+                    }
                 )
             }
         }
@@ -59,7 +67,8 @@ fun SupermarketListScreen(viewModel: SupermarketListViewModel) {
             onAdd = { text, isOther ->
                 viewModel.addItem(text, isOther)
                 showDialog = false
-            }
+            },
+            isOtherVisible = true
         )
     }
 }

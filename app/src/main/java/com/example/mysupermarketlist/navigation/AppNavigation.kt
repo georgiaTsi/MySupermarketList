@@ -11,14 +11,19 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.example.mysupermarketlist.data.local.SupermarketDatabaseHelper
+import com.example.mysupermarketlist.data.local.ToDoDatabaseHelper
 import com.example.mysupermarketlist.data.repository.FoodRecipesRepository
 import com.example.mysupermarketlist.data.repository.SupermarketListRepository
+import com.example.mysupermarketlist.data.repository.ToDoRepository
 import com.example.mysupermarketlist.ui.screens.FoodDetailScreen
 import com.example.mysupermarketlist.ui.screens.FoodScreen
+import com.example.mysupermarketlist.ui.screens.ToDoScreen
 import com.example.mysupermarketlist.viewmodel.FoodRecipesViewModel
 import com.example.mysupermarketlist.viewmodel.FoodViewModelFactory
 import com.example.mysupermarketlist.viewmodel.SupermarketListViewModel
 import com.example.mysupermarketlist.viewmodel.SupermarketViewModelFactory
+import com.example.mysupermarketlist.viewmodel.ToDoViewModel
+import com.example.mysupermarketlist.viewmodel.ToDoViewModelFactory
 
 @Composable
 fun AppNavigation() {
@@ -29,12 +34,17 @@ fun AppNavigation() {
     val repository = remember { SupermarketListRepository(dbHelper) }
     val factory = remember { SupermarketViewModelFactory(repository) }
 
+    val toDoDbHelper = remember { ToDoDatabaseHelper(context) }
+    val toDoRepository = remember { ToDoRepository(toDoDbHelper) }
+    val toDoFactory = remember { ToDoViewModelFactory(toDoRepository) }
+
     NavHost(navController = navController, startDestination = "main") {
 
         composable("main") {
             MainScreen(
                 onFoodClick = { navController.navigate("food") },
-                onSupermarketClick = { navController.navigate("supermarket") }
+                onSupermarketClick = { navController.navigate("supermarket") },
+                onToDoClick = { navController.navigate("to_do") }
             )
         }
 
@@ -73,6 +83,12 @@ fun AppNavigation() {
                     viewModel = viewModel
                 )
             }
+        }
+
+        composable("to_do") {
+            val viewModel: ToDoViewModel = viewModel(factory = toDoFactory)
+
+            ToDoScreen(viewModel)
         }
     }
 }
