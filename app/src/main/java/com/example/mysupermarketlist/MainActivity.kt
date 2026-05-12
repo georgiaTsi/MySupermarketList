@@ -1,9 +1,10 @@
 package com.example.mysupermarketlist
 
-import SupermarketListScreen
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import com.example.mysupermarketlist.data.local.SupermarketDatabaseHelper
+import com.example.mysupermarketlist.navigation.AppNavigation
 
 class MainActivity : ComponentActivity() {
 
@@ -30,4 +31,6 @@ sealed class Screen(val route: String) {
     object Main : Screen("main")
     object Food : Screen("food")
     object Supermarket : Screen("supermarket")
+    object FoodList : Screen("food_list")
+    object FoodDetail : Screen("food_detail")
 }

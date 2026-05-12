@@ -63,6 +63,7 @@ dependencies {
     implementation(libs.filament.android)
     implementation(libs.material)
     implementation(libs.androidx.navigation.compose)
+    implementation((libs.google.gson))
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

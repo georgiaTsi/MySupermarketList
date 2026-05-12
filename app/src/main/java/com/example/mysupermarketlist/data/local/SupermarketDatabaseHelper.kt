@@ -1,10 +1,11 @@
-package com.example.mysupermarketlist
+package com.example.mysupermarketlist.data.local
 
 import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import android.provider.BaseColumns
+import com.example.mysupermarketlist.domain.model.ListAdapter
 
 class SupermarketDatabaseHelper(private val context: Context) {
 

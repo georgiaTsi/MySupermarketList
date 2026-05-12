@@ -1,15 +1,19 @@
+package com.example.mysupermarketlist.ui.screens
+
+import com.example.mysupermarketlist.ui.components.AddItemDialog
+import com.example.mysupermarketlist.ui.components.FabButtons
+import ItemsList
+import com.example.mysupermarketlist.ui.components.OtherHeader
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import com.example.mysupermarketlist.ListAdapter
-import com.example.mysupermarketlist.SupermarketListViewModel
+import com.example.mysupermarketlist.viewmodel.SupermarketListViewModel
 
 @Composable
 fun SupermarketListScreen(viewModel: SupermarketListViewModel) {
@@ -23,20 +27,16 @@ fun SupermarketListScreen(viewModel: SupermarketListViewModel) {
     Box(modifier = Modifier.fillMaxSize()) {
 
         Column {
-
-            // ========== ΠΡΩΤΗ ΛΙΣΤΑ ==========
             ItemsList(
                 items = firstList,
                 onClick = { viewModel.updateItem(it) }
             )
 
-            // ========== HEADER "ΑΛΛΑ" ==========
             OtherHeader(
                 isOpen = isOtherTabOpen,
                 onClick = { isOtherTabOpen = !isOtherTabOpen }
             )
 
-            // ========== ΔΕΥΤΕΡΗ ΛΙΣΤΑ ==========
             if (isOtherTabOpen) {
                 ItemsList(
                     items = secondList,
@@ -45,7 +45,6 @@ fun SupermarketListScreen(viewModel: SupermarketListViewModel) {
             }
         }
 
-        // ========== FABs ==========
         FabButtons(
             onAdd = { showDialog = true },
             onDelete = {

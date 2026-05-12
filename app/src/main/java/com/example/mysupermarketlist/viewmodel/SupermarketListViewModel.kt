@@ -1,7 +1,9 @@
-package com.example.mysupermarketlist
+package com.example.mysupermarketlist.viewmodel
 
 import androidx.compose.runtime.mutableStateListOf
 import androidx.lifecycle.ViewModel
+import com.example.mysupermarketlist.domain.model.ListAdapter
+import com.example.mysupermarketlist.data.repository.SupermarketListRepository
 
 class SupermarketListViewModel(
     private val repository: SupermarketListRepository
@@ -27,7 +29,7 @@ class SupermarketListViewModel(
 
     fun updateItem(item: ListAdapter.ListItem) {
         repository.updateItem(item)
-        loadItems() // refresh
+        loadItems()
     }
 
     fun deleteCheckedItems() {

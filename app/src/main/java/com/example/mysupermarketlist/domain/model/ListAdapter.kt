@@ -1,4 +1,4 @@
-package com.example.mysupermarketlist
+package com.example.mysupermarketlist.domain.model
 
 import android.view.LayoutInflater
 import android.view.View
@@ -6,6 +6,7 @@ import android.view.ViewGroup
 import android.widget.CheckBox
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.example.mysupermarketlist.R
 
 interface OnItemClickListener{
     fun onItemClick(item: ListAdapter.ListItem)
