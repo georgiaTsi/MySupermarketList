@@ -41,10 +41,4 @@ class ListAdapter(private var dataSet: List<ListItem>, private val onItemClickLi
             notifyItemChanged(position)
         }
     }
-
-    fun updateAdapter(newDataSet: List<ListItem>) {
-        dataSet = newDataSet
-
-        notifyDataSetChanged()
-    }
 }
