@@ -10,6 +10,7 @@ import androidx.navigation.compose.rememberNavController
 
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.example.mysupermarketlist.Screen
 import com.example.mysupermarketlist.data.local.SupermarketDatabaseHelper
 import com.example.mysupermarketlist.data.local.ToDoDatabaseHelper
 import com.example.mysupermarketlist.data.repository.FoodRecipesRepository
@@ -40,21 +41,21 @@ fun AppNavigation() {
 
     NavHost(navController = navController, startDestination = "main") {
 
-        composable("main") {
+        composable(Screen.Main.route) {
             MainScreen(
-                onFoodClick = { navController.navigate("food") },
-                onSupermarketClick = { navController.navigate("supermarket") },
-                onToDoClick = { navController.navigate("to_do") }
+                onFoodClick = { navController.navigate(Screen.Food.route) },
+                onSupermarketClick = { navController.navigate(Screen.Supermarket.route) },
+                onToDoClick = { navController.navigate(Screen.ToDo.route) }
             )
         }
 
-        composable("supermarket") {
+        composable(Screen.Supermarket.route) {
             val viewModel: SupermarketListViewModel = viewModel(factory = factory)
 
             SupermarketListScreen(viewModel)
         }
 
-        composable("food") {
+        composable(Screen.Food.route) {
             val context = LocalContext.current
             val repo = remember { FoodRecipesRepository(context) }
             val viewModel: FoodRecipesViewModel = viewModel(
@@ -62,11 +63,11 @@ fun AppNavigation() {
             )
 
             FoodScreen(viewModel) { recipeTitle ->
-                navController.navigate("food_detail/$recipeTitle")
+                navController.navigate(Screen.FoodDetail.createRoute(recipeTitle))
             }
         }
 
-        composable("food_detail/{title}") { backStackEntry ->
+        composable(route = "food_detail/{title}") { backStackEntry ->
             val title = backStackEntry.arguments?.getString("title")
 
             val context = LocalContext.current
@@ -85,7 +86,7 @@ fun AppNavigation() {
             }
         }
 
-        composable("to_do") {
+        composable(Screen.ToDo.route) {
             val viewModel: ToDoViewModel = viewModel(factory = toDoFactory)
 
             ToDoScreen(viewModel)

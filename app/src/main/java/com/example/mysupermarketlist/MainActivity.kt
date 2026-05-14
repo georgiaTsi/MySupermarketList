@@ -26,11 +26,15 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-sealed class Screen {
-    object Main : Screen()
-    object Food : Screen()
-    object Supermarket : Screen()
-    object FoodList : Screen()
-    object FoodDetail : Screen()
-    object ToDo : Screen()
+sealed class Screen(val route: String) {
+    data object Main : Screen("main")
+    data object Food : Screen("food")
+    data object Supermarket : Screen("supermarket")
+    data object FoodList : Screen("food_list")
+    data object FoodDetail : Screen("food_detail/{title}") {
+        fun createRoute(title: String): String {
+            return "food_detail/$title"
+        }
+    }
+    data object ToDo : Screen("to_do")
 }
