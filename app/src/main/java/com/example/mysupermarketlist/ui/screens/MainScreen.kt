@@ -19,7 +19,8 @@ import com.example.mysupermarketlist.ui.components.IconCard
 fun MainScreen(
     onFoodClick: () -> Unit,
     onSupermarketClick: () -> Unit,
-    onToDoClick: () -> Unit
+    onToDoClick: () -> Unit,
+    onLinkClick:() -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -44,15 +45,20 @@ fun MainScreen(
             )
         }
 
-        Row {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
             IconCard(
                 painter = painterResource(R.drawable.ic_todo),
                 onClick = onToDoClick,
-                modifier = Modifier
-                    .weight(1f)
+                modifier = Modifier.weight(1f)
             )
 
-            Spacer(modifier = Modifier.weight(1f))
+            IconCard(
+                painter = painterResource(R.drawable.ic_supermarket),
+                onClick = onLinkClick,
+                modifier = Modifier.weight(1f)
+            )
         }
     }
 }
@@ -64,8 +70,8 @@ fun MainScreenPreview() {
         MainScreen(
             onFoodClick = {},
             onSupermarketClick = {},
-            onToDoClick = {}
+            onToDoClick = {},
+            onLinkClick = {}
         )
-
     }
 }

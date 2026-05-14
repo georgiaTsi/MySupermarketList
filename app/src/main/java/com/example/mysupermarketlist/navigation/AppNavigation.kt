@@ -1,5 +1,7 @@
 package com.example.mysupermarketlist.navigation
 
+import android.content.Intent
+import android.net.Uri
 import com.example.mysupermarketlist.ui.screens.SupermarketListScreen
 import com.example.mysupermarketlist.ui.screens.MainScreen
 import androidx.compose.runtime.Composable
@@ -14,13 +16,17 @@ import com.example.mysupermarketlist.Screen
 import com.example.mysupermarketlist.data.local.SupermarketDatabaseHelper
 import com.example.mysupermarketlist.data.local.ToDoDatabaseHelper
 import com.example.mysupermarketlist.data.repository.FoodRecipesRepository
+import com.example.mysupermarketlist.data.repository.LinksRepository
 import com.example.mysupermarketlist.data.repository.SupermarketListRepository
 import com.example.mysupermarketlist.data.repository.ToDoRepository
 import com.example.mysupermarketlist.ui.screens.FoodDetailScreen
 import com.example.mysupermarketlist.ui.screens.FoodScreen
+import com.example.mysupermarketlist.ui.screens.LinksScreen
 import com.example.mysupermarketlist.ui.screens.ToDoScreen
 import com.example.mysupermarketlist.viewmodel.FoodRecipesViewModel
 import com.example.mysupermarketlist.viewmodel.FoodViewModelFactory
+import com.example.mysupermarketlist.viewmodel.LinksViewModel
+import com.example.mysupermarketlist.viewmodel.LinksViewModelFactory
 import com.example.mysupermarketlist.viewmodel.SupermarketListViewModel
 import com.example.mysupermarketlist.viewmodel.SupermarketViewModelFactory
 import com.example.mysupermarketlist.viewmodel.ToDoViewModel
@@ -45,7 +51,8 @@ fun AppNavigation() {
             MainScreen(
                 onFoodClick = { navController.navigate(Screen.Food.route) },
                 onSupermarketClick = { navController.navigate(Screen.Supermarket.route) },
-                onToDoClick = { navController.navigate(Screen.ToDo.route) }
+                onToDoClick = { navController.navigate(Screen.ToDo.route) },
+                onLinkClick = { navController.navigate(Screen.Links.route) }
             )
         }
 
@@ -90,6 +97,21 @@ fun AppNavigation() {
             val viewModel: ToDoViewModel = viewModel(factory = toDoFactory)
 
             ToDoScreen(viewModel)
+        }
+
+        composable(Screen.Links.route) {
+            val context = LocalContext.current
+            val repo = remember { LinksRepository(context) }
+            val viewModel: LinksViewModel = viewModel(
+                factory = LinksViewModelFactory(repo)
+            )
+
+            LinksScreen(viewModel) { linkUrl ->
+                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(linkUrl))
+                if (intent.resolveActivity(context.packageManager) != null) {
+                    context.startActivity(intent)
+                }
+            }
         }
     }
 }
