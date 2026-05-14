@@ -1,4 +1,4 @@
 <resources>
-    <string name="app_name">Supermarket</string>
-    <string name="activity_title">My Supermarket List</string>
+    <string name="app_name">My app</string>
+    <string name="activity_title">My App</string>
 </resources>

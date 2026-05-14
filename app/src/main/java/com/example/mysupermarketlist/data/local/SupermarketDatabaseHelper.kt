@@ -12,14 +12,12 @@ class SupermarketDatabaseHelper(private val context: Context) {
     val dbHelper = SupermarketDbHelper(context)
 
     fun addToDatabase(title: String, isOther: Boolean){
-        //Gets the data repository in write mode
         val db = dbHelper.writableDatabase
 
-        //Create a new map of values, where column names are the keys
         val values = ContentValues().apply {
             put(SupermarketList.SupermarketEntry.COLUMMN_NAME_TITLE, title)
             put(SupermarketList.SupermarketEntry.COLUMN_NAME_ISCHECKED, false)
-            put(SupermarketList.SupermarketEntry.COLUMN_NAME_ISFIRST, if (isOther) 1 else 0)
+            put(SupermarketList.SupermarketEntry.COLUMN_NAME_ISFIRST, if (!isOther) 1 else 0)
         }
 
         //Insert the new row, returning the primary key value of the new row
@@ -89,7 +87,7 @@ class SupermarketDatabaseHelper(private val context: Context) {
         db.delete(
             SupermarketList.SupermarketEntry.TABLE_NAME,
             "${SupermarketList.SupermarketEntry.COLUMN_NAME_ISCHECKED} = ?",
-            arrayOf("1") // true = 1 στο SQLite
+            arrayOf("1")
         )
     }
 

@@ -26,7 +26,6 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-
 sealed class Screen(val route: String) {
     object Main : Screen("main")
     object Food : Screen("food")
