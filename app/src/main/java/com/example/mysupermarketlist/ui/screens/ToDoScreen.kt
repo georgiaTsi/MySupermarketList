@@ -1,6 +1,6 @@
 package com.example.mysupermarketlist.ui.screens
 
-import ItemsList
+import com.example.mysupermarketlist.ui.components.recycler.ItemsWithSubtitleList
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -10,7 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import com.example.mysupermarketlist.ui.components.AddItemDialog
+import com.example.mysupermarketlist.ui.components.dialogs.AddItemWithSubtitleDialog
 import com.example.mysupermarketlist.ui.components.FabButtons
 import com.example.mysupermarketlist.viewmodel.ToDoViewModel
 
@@ -24,7 +24,7 @@ fun ToDoScreen(viewModel: ToDoViewModel) {
     Box(modifier = Modifier.fillMaxSize()) {
 
         Column {
-            ItemsList(
+            ItemsWithSubtitleList(
                 items = list,
                 onClick = { item ->
                     viewModel.updateItem(
@@ -43,13 +43,12 @@ fun ToDoScreen(viewModel: ToDoViewModel) {
     }
 
     if (showDialog) {
-        AddItemDialog(
+        AddItemWithSubtitleDialog(
             onDismiss = { showDialog = false },
-            onAdd = { text, isOther ->
-                viewModel.addItem(text)
+            onAdd = { text, subtitle ->
+                viewModel.addItem(text, subtitle)
                 showDialog = false
-            },
-            isOtherVisible = false
+            }
         )
     }
 }

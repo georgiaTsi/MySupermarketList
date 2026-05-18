@@ -1,4 +1,4 @@
-package com.example.mysupermarketlist.ui.components
+package com.example.mysupermarketlist.ui.components.dialogs
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

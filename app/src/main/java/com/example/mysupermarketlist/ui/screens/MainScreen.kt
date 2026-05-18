@@ -3,7 +3,6 @@ package com.example.mysupermarketlist.ui.screens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -55,7 +54,7 @@ fun MainScreen(
             )
 
             IconCard(
-                painter = painterResource(R.drawable.ic_supermarket),
+                painter = painterResource(R.drawable.ic_links),
                 onClick = onLinkClick,
                 modifier = Modifier.weight(1f)
             )

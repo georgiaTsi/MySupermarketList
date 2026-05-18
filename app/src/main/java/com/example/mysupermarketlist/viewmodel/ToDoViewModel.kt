@@ -3,13 +3,13 @@ package com.example.mysupermarketlist.viewmodel
 import androidx.compose.runtime.mutableStateListOf
 import androidx.lifecycle.ViewModel
 import com.example.mysupermarketlist.data.repository.ToDoRepository
-import com.example.mysupermarketlist.domain.model.ListAdapter
+import com.example.mysupermarketlist.domain.model.ListWithSubtitleAdapter
 
 class ToDoViewModel(
     private val repository: ToDoRepository
 ) : ViewModel() {
 
-    var list = mutableStateListOf<ListAdapter.ListItem>()
+    var list = mutableStateListOf<ListWithSubtitleAdapter.ListItem>()
         private set
 
     init {
@@ -21,7 +21,7 @@ class ToDoViewModel(
         list.addAll(repository.getItems())
     }
 
-    fun updateItem(item: ListAdapter.ListItem) {
+    fun updateItem(item: ListWithSubtitleAdapter.ListItem) {
         repository.updateItem(item)
         loadItems()
     }
@@ -31,8 +31,8 @@ class ToDoViewModel(
         loadItems()
     }
 
-    fun addItem(title: String) {
-        repository.addItem(title)
+    fun addItem(title: String, subtitle: String) {
+        repository.addItem(title, subtitle)
         loadItems()
     }
 }

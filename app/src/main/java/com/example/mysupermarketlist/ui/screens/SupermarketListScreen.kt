@@ -1,8 +1,8 @@
 package com.example.mysupermarketlist.ui.screens
 
-import com.example.mysupermarketlist.ui.components.AddItemDialog
+import com.example.mysupermarketlist.ui.components.dialogs.AddItemDialog
 import com.example.mysupermarketlist.ui.components.FabButtons
-import ItemsList
+import com.example.mysupermarketlist.ui.components.recycler.ItemsList
 import com.example.mysupermarketlist.ui.components.OtherHeader
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
