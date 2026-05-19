@@ -33,14 +33,13 @@ class ToDoDatabaseHelper(context: Context) {
             null,
             null,
             null,
-            null
+            "${ToDoList.ToDoEntry.COLUMN_NAME_DATE} ASC"
         )
 
         val idIndex = cursor.getColumnIndexOrThrow("_id")
         val titleIndex = cursor.getColumnIndexOrThrow(ToDoList.ToDoEntry.COLUMN_NAME_TITLE)
         val subtitleIndex = cursor.getColumnIndexOrThrow(ToDoList.ToDoEntry.COLUMN_NAME_DATE)
         val checkedIndex = cursor.getColumnIndexOrThrow(ToDoList.ToDoEntry.COLUMN_NAME_ISCHECKED)
-
 
         val items = mutableListOf<ListWithSubtitleAdapter.ListItemWithSubtitle>()
 
@@ -67,7 +66,6 @@ class ToDoDatabaseHelper(context: Context) {
         )
     }
 
-
     fun deleteItem(item: ListWithSubtitleAdapter.ListItemWithSubtitle) {
         val db = dbHelper.writableDatabase
 
@@ -78,8 +76,7 @@ class ToDoDatabaseHelper(context: Context) {
         )
     }
 
-
-    fun updateItemSubtitleDatabase(item: ListWithSubtitleAdapter.ListItemWithSubtitle) {
+    fun updateItemDateDatabase(item: ListWithSubtitleAdapter.ListItemWithSubtitle) {
         val db = dbHelper.writableDatabase
 
         val values = ContentValues().apply {
@@ -95,7 +92,6 @@ class ToDoDatabaseHelper(context: Context) {
             arrayOf(item.id.toString())
         )
     }
-
 
     fun updateItemCheckDatabase(item: ListWithSubtitleAdapter.ListItemWithSubtitle){
         val db = dbHelper.writableDatabase
@@ -142,12 +138,9 @@ class ToDoDatabaseHelper(context: Context) {
             }
 
             if (oldVersion < 3) {
-                db.execSQL(
-                    "ALTER TABLE ${ToDoList.ToDoEntry.TABLE_NAME} " +
-                            "ADD COLUMN _id INTEGER"
-                )
+                db.execSQL("DROP TABLE IF EXISTS ${ToDoList.ToDoEntry.TABLE_NAME}")
+                onCreate(db)
             }
-
         }
 
         override fun onDowngrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {

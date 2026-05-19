@@ -35,7 +35,7 @@ fun DatePickerField(
 
     val formattedDate = selectedDate?.let {
         SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date(it))
-    } ?: "Select date"
+    } ?: "Ημερομηνία"
 
     Text(
         text = formattedDate,

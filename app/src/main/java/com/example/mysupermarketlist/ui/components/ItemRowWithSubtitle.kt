@@ -20,6 +20,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.example.mysupermarketlist.domain.model.ListWithSubtitleAdapter
 import java.text.SimpleDateFormat
@@ -34,6 +35,8 @@ fun ItemRowWithSubtitle(
     onCheckedChange: (ListWithSubtitleAdapter.ListItemWithSubtitle) -> Unit,
     onEdit: (ListWithSubtitleAdapter.ListItemWithSubtitle) -> Unit
 ) {
+    val isOverdue = item.date != null && item.date <= System.currentTimeMillis()
+
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -63,12 +66,13 @@ fun ItemRowWithSubtitle(
             Column(modifier = Modifier.weight(1f)) {
                 Text(text = item.title)
 
-                if (item.date != null) {
+                if (item.date != null && item.date != 0.toLong()) {
                     val formatted = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
                         .format(Date(item.date))
 
                     Text(
                         text = formatted,
+                        color = if (isOverdue) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                         style = MaterialTheme.typography.bodySmall
                     )
                 }
