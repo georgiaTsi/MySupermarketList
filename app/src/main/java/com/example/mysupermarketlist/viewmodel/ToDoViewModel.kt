@@ -21,8 +21,13 @@ class ToDoViewModel(
         list.addAll(repository.getItems())
     }
 
-    fun updateItem(item: ListWithSubtitleAdapter.ListItem) {
-        repository.updateItem(item)
+    fun updateItemSubtitle(item: ListWithSubtitleAdapter.ListItem) {
+        repository.updateItemSubtitle(item)
+        loadItems()
+    }
+
+    fun updateItemCheck(item: ListWithSubtitleAdapter.ListItem) {
+        repository.updateItemCheck(item)
         loadItems()
     }
 

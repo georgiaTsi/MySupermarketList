@@ -26,10 +26,11 @@ fun ToDoScreen(viewModel: ToDoViewModel) {
         Column {
             ItemsWithSubtitleList(
                 items = list,
-                onClick = { item ->
-                    viewModel.updateItem(
-                        item.copy(isChecked = !item.isChecked)
-                    )
+                onUpdate = { updatedItem ->
+                    viewModel.updateItemSubtitle(updatedItem)
+                },
+                onUpdateCheck = { updatedItem ->
+                    viewModel.updateItemCheck(updatedItem)
                 }
             )
         }

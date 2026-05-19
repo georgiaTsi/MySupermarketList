@@ -72,7 +72,25 @@ class ToDoDatabaseHelper(context: Context) {
         )
     }
 
-    fun updateDatabase(item: ListWithSubtitleAdapter.ListItem){
+    fun updateItemSubtitleDatabase(item: ListWithSubtitleAdapter.ListItem) {
+        val db = dbHelper.writableDatabase
+
+        val values = ContentValues().apply {
+            put(ToDoList.ToDoEntry.COLUMN_NAME_TITLE, item.title)
+            put(ToDoList.ToDoEntry.COLUMN_NAME_SUBTITLE, item.subtitle)
+            put(ToDoList.ToDoEntry.COLUMN_NAME_ISCHECKED, item.isChecked)
+        }
+
+        db.update(
+            ToDoList.ToDoEntry.TABLE_NAME,
+            values,
+            "${ToDoList.ToDoEntry.COLUMN_NAME_TITLE} = ?",
+            arrayOf(item.title)
+        )
+    }
+
+
+    fun updateItemCheckDatabase(item: ListWithSubtitleAdapter.ListItem){
         val db = dbHelper.writableDatabase
 
         val values = ContentValues().apply {
