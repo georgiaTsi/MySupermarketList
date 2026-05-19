@@ -72,7 +72,7 @@ fun ItemRowWithSubtitle(
 
                     Text(
                         text = formatted,
-                        color = if (isOverdue) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = if (isOverdue) MaterialTheme.colorScheme.error else Color.Green,
                         style = MaterialTheme.typography.bodySmall
                     )
                 }

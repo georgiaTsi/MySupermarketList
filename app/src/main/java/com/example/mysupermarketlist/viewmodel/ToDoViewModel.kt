@@ -17,8 +17,33 @@ class ToDoViewModel(
     }
 
     private fun loadItems() {
+        val items = repository.getItems()
+
         list.clear()
-        list.addAll(repository.getItems())
+
+        val now = System.currentTimeMillis()
+
+        list.addAll(
+            items.sortedWith(
+                compareBy<ListWithSubtitleAdapter.ListItemWithSubtitle> {
+
+                    // 1. Αν είναι overdue → πάνω
+                    if (it.date != null && it.date <= now) {
+                        0
+                    }
+                    // 2. Αν έχει ημερομηνία → μετά
+                    else if (it.date != null) {
+                        1
+                    }
+                    // 3. Αν δεν έχει ημερομηνία → τελευταία
+                    else {
+                        2
+                    }
+                }.thenBy {
+                    it.date ?: Long.MAX_VALUE
+                }
+            )
+        )
     }
 
     fun updateItemSubtitle(item: ListWithSubtitleAdapter.ListItemWithSubtitle) {

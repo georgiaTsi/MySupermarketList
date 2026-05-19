@@ -33,7 +33,7 @@ class ToDoDatabaseHelper(context: Context) {
             null,
             null,
             null,
-            "${ToDoList.ToDoEntry.COLUMN_NAME_DATE} ASC"
+            null
         )
 
         val idIndex = cursor.getColumnIndexOrThrow("_id")
@@ -46,7 +46,7 @@ class ToDoDatabaseHelper(context: Context) {
         while (cursor.moveToNext()) {
             val id = cursor.getLong(idIndex)
             val title = cursor.getString(titleIndex)
-            val subtitle = cursor.getLong(subtitleIndex) // ✅ timestamp
+            val subtitle = cursor.getLong(subtitleIndex)
             val isChecked = cursor.getInt(checkedIndex) == 1
 
             items.add(ListWithSubtitleAdapter.ListItemWithSubtitle(id, title, subtitle, isChecked))
