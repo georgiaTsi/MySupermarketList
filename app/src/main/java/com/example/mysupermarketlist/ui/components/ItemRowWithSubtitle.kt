@@ -15,20 +15,24 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.mysupermarketlist.domain.model.ListWithSubtitleAdapter
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun ItemRowWithSubtitle(
-    item: ListWithSubtitleAdapter.ListItem,
+    item: ListWithSubtitleAdapter.ListItemWithSubtitle,
     onClick: () -> Unit,
-    onCheckedChange: (ListWithSubtitleAdapter.ListItem) -> Unit,
-    onEdit: (ListWithSubtitleAdapter.ListItem) -> Unit
+    onCheckedChange: (ListWithSubtitleAdapter.ListItemWithSubtitle) -> Unit,
+    onEdit: (ListWithSubtitleAdapter.ListItemWithSubtitle) -> Unit
 ) {
     Card(
         modifier = Modifier
@@ -58,8 +62,15 @@ fun ItemRowWithSubtitle(
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(text = item.title)
-                if (!item.subtitle.isNullOrBlank()) {
-                    Text(text = item.subtitle)
+
+                if (item.date != null) {
+                    val formatted = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
+                        .format(Date(item.date))
+
+                    Text(
+                        text = formatted,
+                        style = MaterialTheme.typography.bodySmall
+                    )
                 }
             }
 

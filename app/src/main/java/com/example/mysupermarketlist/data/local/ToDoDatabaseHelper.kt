@@ -11,22 +11,19 @@ class ToDoDatabaseHelper(context: Context) {
 
     private val dbHelper = ToDoDbHelper(context)
 
-    fun addToDatabase(title: String, subtitle: String) {
-        //Gets the data repository in write mode
+    fun addToDatabase(title: String, date: Long?) {
         val db = dbHelper.writableDatabase
 
-        //Create a new map of values, where column names are the keys
         val values = ContentValues().apply {
             put(ToDoList.ToDoEntry.COLUMN_NAME_TITLE, title)
-            put(ToDoList.ToDoEntry.COLUMN_NAME_SUBTITLE, subtitle)
-            put(ToDoList.ToDoEntry.COLUMN_NAME_ISCHECKED, false)
+            put(ToDoList.ToDoEntry.COLUMN_NAME_DATE, date)
+            put(ToDoList.ToDoEntry.COLUMN_NAME_ISCHECKED, 0)
         }
 
-        //Insert the new row, returning the primary key value of the new row
         db?.insert(ToDoList.ToDoEntry.TABLE_NAME, null, values)
     }
 
-    fun readFromDatabase() : MutableList<ListWithSubtitleAdapter.ListItem> {
+    fun readFromDatabase(): MutableList<ListWithSubtitleAdapter.ListItemWithSubtitle> {
         val db = dbHelper.readableDatabase
 
         val cursor = db.query(
@@ -39,26 +36,24 @@ class ToDoDatabaseHelper(context: Context) {
             null
         )
 
+        val idIndex = cursor.getColumnIndexOrThrow("_id")
         val titleIndex = cursor.getColumnIndexOrThrow(ToDoList.ToDoEntry.COLUMN_NAME_TITLE)
-        val subtitleIndex = cursor.getColumnIndexOrThrow(ToDoList.ToDoEntry.COLUMN_NAME_SUBTITLE)
+        val subtitleIndex = cursor.getColumnIndexOrThrow(ToDoList.ToDoEntry.COLUMN_NAME_DATE)
         val checkedIndex = cursor.getColumnIndexOrThrow(ToDoList.ToDoEntry.COLUMN_NAME_ISCHECKED)
 
-        val items = mutableListOf<ListWithSubtitleAdapter.ListItem>()
-        while(cursor.moveToNext()){
-            val title: String = cursor.getString(titleIndex)
 
-            val subtitle = if (!cursor.isNull(subtitleIndex)) {
-                cursor.getString(subtitleIndex)
-            } else {
-                ""
-            }
+        val items = mutableListOf<ListWithSubtitleAdapter.ListItemWithSubtitle>()
 
+        while (cursor.moveToNext()) {
+            val id = cursor.getLong(idIndex)
+            val title = cursor.getString(titleIndex)
+            val subtitle = cursor.getLong(subtitleIndex) // ✅ timestamp
             val isChecked = cursor.getInt(checkedIndex) == 1
 
-            items.add(ListWithSubtitleAdapter.ListItem(title, subtitle, isChecked))
+            items.add(ListWithSubtitleAdapter.ListItemWithSubtitle(id, title, subtitle, isChecked))
         }
-        cursor.close()
 
+        cursor.close()
         return items
     }
 
@@ -72,25 +67,37 @@ class ToDoDatabaseHelper(context: Context) {
         )
     }
 
-    fun updateItemSubtitleDatabase(item: ListWithSubtitleAdapter.ListItem) {
+
+    fun deleteItem(item: ListWithSubtitleAdapter.ListItemWithSubtitle) {
+        val db = dbHelper.writableDatabase
+
+        db.delete(
+            ToDoList.ToDoEntry.TABLE_NAME,
+            "_id = ?",
+            arrayOf(item.id.toString())
+        )
+    }
+
+
+    fun updateItemSubtitleDatabase(item: ListWithSubtitleAdapter.ListItemWithSubtitle) {
         val db = dbHelper.writableDatabase
 
         val values = ContentValues().apply {
             put(ToDoList.ToDoEntry.COLUMN_NAME_TITLE, item.title)
-            put(ToDoList.ToDoEntry.COLUMN_NAME_SUBTITLE, item.subtitle)
+            put(ToDoList.ToDoEntry.COLUMN_NAME_DATE, item.date)
             put(ToDoList.ToDoEntry.COLUMN_NAME_ISCHECKED, item.isChecked)
         }
 
         db.update(
             ToDoList.ToDoEntry.TABLE_NAME,
             values,
-            "${ToDoList.ToDoEntry.COLUMN_NAME_TITLE} = ?",
-            arrayOf(item.title)
+            "_id = ?",
+            arrayOf(item.id.toString())
         )
     }
 
 
-    fun updateItemCheckDatabase(item: ListWithSubtitleAdapter.ListItem){
+    fun updateItemCheckDatabase(item: ListWithSubtitleAdapter.ListItemWithSubtitle){
         val db = dbHelper.writableDatabase
 
         val values = ContentValues().apply {
@@ -109,7 +116,7 @@ class ToDoDatabaseHelper(context: Context) {
         object ToDoEntry : BaseColumns {
             const val TABLE_NAME = "todo"
             const val COLUMN_NAME_TITLE = "title"
-            const val COLUMN_NAME_SUBTITLE = "subtitle"
+            const val COLUMN_NAME_DATE = "subtitle"
             const val COLUMN_NAME_ISCHECKED = "ischecked"
         }
     }
@@ -117,9 +124,10 @@ class ToDoDatabaseHelper(context: Context) {
     class ToDoDbHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
         override fun onCreate(db: SQLiteDatabase) {
             val sqlCreateEntries = "CREATE TABLE ${ToDoList.ToDoEntry.TABLE_NAME} (" +
+                    "_id INTEGER PRIMARY KEY AUTOINCREMENT," +
                     "${ToDoList.ToDoEntry.COLUMN_NAME_TITLE} TEXT," +
-                    "${ToDoList.ToDoEntry.COLUMN_NAME_SUBTITLE} TEXT," +
-                    "${ToDoList.ToDoEntry.COLUMN_NAME_ISCHECKED} BOOLEAN" +
+                    "${ToDoList.ToDoEntry.COLUMN_NAME_DATE} INTEGER," +
+                    "${ToDoList.ToDoEntry.COLUMN_NAME_ISCHECKED} INTEGER" +
                     ")"
 
             db.execSQL(sqlCreateEntries)
@@ -129,9 +137,17 @@ class ToDoDatabaseHelper(context: Context) {
             if (oldVersion < 2) {
                 db.execSQL(
                     "ALTER TABLE ${ToDoList.ToDoEntry.TABLE_NAME} " +
-                            "ADD COLUMN ${ToDoList.ToDoEntry.COLUMN_NAME_SUBTITLE} TEXT"
+                            "ADD COLUMN ${ToDoList.ToDoEntry.COLUMN_NAME_DATE} TEXT"
                 )
             }
+
+            if (oldVersion < 3) {
+                db.execSQL(
+                    "ALTER TABLE ${ToDoList.ToDoEntry.TABLE_NAME} " +
+                            "ADD COLUMN _id INTEGER"
+                )
+            }
+
         }
 
         override fun onDowngrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
@@ -139,7 +155,7 @@ class ToDoDatabaseHelper(context: Context) {
         }
 
         companion object {
-            const val DATABASE_VERSION = 2
+            const val DATABASE_VERSION = 3
             const val DATABASE_NAME = "ToDo.db"
         }
     }

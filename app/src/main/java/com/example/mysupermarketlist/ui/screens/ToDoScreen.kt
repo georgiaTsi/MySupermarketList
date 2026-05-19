@@ -46,8 +46,8 @@ fun ToDoScreen(viewModel: ToDoViewModel) {
     if (showDialog) {
         AddItemWithSubtitleDialog(
             onDismiss = { showDialog = false },
-            onAdd = { text, subtitle ->
-                viewModel.addItem(text, subtitle)
+            onAdd = { text, date ->
+                viewModel.addItem(text, date)
                 showDialog = false
             }
         )

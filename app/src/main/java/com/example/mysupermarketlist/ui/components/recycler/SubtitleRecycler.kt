@@ -13,11 +13,11 @@ import com.example.mysupermarketlist.ui.components.dialogs.EditItemDialog
 
 @Composable
 fun ItemsWithSubtitleList(
-    items: List<ListWithSubtitleAdapter.ListItem>,
-    onUpdate: (ListWithSubtitleAdapter.ListItem) -> Unit,
-    onUpdateCheck: (ListWithSubtitleAdapter.ListItem) -> Unit
+    items: List<ListWithSubtitleAdapter.ListItemWithSubtitle>,
+    onUpdate: (ListWithSubtitleAdapter.ListItemWithSubtitle) -> Unit,
+    onUpdateCheck: (ListWithSubtitleAdapter.ListItemWithSubtitle) -> Unit
 ) {
-    var selectedItem by remember { mutableStateOf<ListWithSubtitleAdapter.ListItem?>(null) }
+    var selectedItem by remember { mutableStateOf<ListWithSubtitleAdapter.ListItemWithSubtitle?>(null) }
 
     LazyColumn {
         items(items) { item ->

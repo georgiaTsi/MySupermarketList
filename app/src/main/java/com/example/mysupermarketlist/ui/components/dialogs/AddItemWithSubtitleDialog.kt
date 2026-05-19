@@ -2,7 +2,8 @@ package com.example.mysupermarketlist.ui.components.dialogs
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -12,16 +13,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.mysupermarketlist.ui.components.DatePickerField
 
 @Composable
 fun AddItemWithSubtitleDialog(
     onDismiss: () -> Unit,
-    onAdd: (String, String) -> Unit
+    onAdd: (String, Long?) -> Unit
 ) {
-    var text by remember { mutableStateOf("") }
-    var subtitle by remember { mutableStateOf("") }
+    var title by remember { mutableStateOf("") }
+    var selectedDate by remember { mutableStateOf<Long?>(null) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -29,29 +31,25 @@ fun AddItemWithSubtitleDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 OutlinedTextField(
-                    value = text,
-                    onValueChange = { text = it },
+                    value = title,
+                    onValueChange = { title = it },
                     label = { Text("Εργασία") },
                     singleLine = true
                 )
 
-                Row(
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    OutlinedTextField(
-                        value = subtitle,
-                        onValueChange = { subtitle = it },
-                        label = { Text("Σημείωση") },
-                        singleLine = true
-                    )
-                }
+                Spacer(modifier = Modifier.height(8.dp))
+
+                DatePickerField(
+                    selectedDate = selectedDate,
+                    onDateSelected = { selectedDate = it }
+                )
             }
         },
         confirmButton = {
             TextButton(
-                enabled = text.isNotBlank(),
+                enabled = title.isNotBlank(),
                 onClick = {
-                    onAdd(text, subtitle)
+                    onAdd(title, selectedDate)
                     onDismiss()
                 }
             ) {

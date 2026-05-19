@@ -7,19 +7,23 @@ import android.widget.CheckBox
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.mysupermarketlist.R
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 interface OnItemWithSubtitleClickListener{
-    fun onItemClick(item: ListWithSubtitleAdapter.ListItem)
+    fun onItemClick(item: ListWithSubtitleAdapter.ListItemWithSubtitle)
 }
 
 class ListWithSubtitleAdapter(
-    private var dataSet: List<ListItem>,
+    private var dataSet: List<ListItemWithSubtitle>,
     private val onItemWithSubtitleClickListener: OnItemWithSubtitleClickListener
 ) : RecyclerView.Adapter<ListWithSubtitleAdapter.ViewHolder>() {
 
-    data class ListItem(
+    data class ListItemWithSubtitle(
+        val id: Long,
         val title: String,
-        val subtitle: String,
+        val date: Long?,
         var isChecked: Boolean
     )
 
@@ -38,8 +42,14 @@ class ListWithSubtitleAdapter(
     override fun getItemCount() = dataSet.size
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+
+        val formatted = dataSet[position].date?.let { Date(it) }?.let {
+            SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
+                .format(it)
+        }
+
         holder.textView.text = dataSet[position].title
-        holder.subtitleTextView.text = dataSet[position].subtitle
+        holder.subtitleTextView.text = formatted
         holder.checkBox.isChecked = dataSet[position].isChecked
 
         holder.itemView.setOnClickListener{

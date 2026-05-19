@@ -9,7 +9,7 @@ class ToDoViewModel(
     private val repository: ToDoRepository
 ) : ViewModel() {
 
-    var list = mutableStateListOf<ListWithSubtitleAdapter.ListItem>()
+    var list = mutableStateListOf<ListWithSubtitleAdapter.ListItemWithSubtitle>()
         private set
 
     init {
@@ -21,12 +21,12 @@ class ToDoViewModel(
         list.addAll(repository.getItems())
     }
 
-    fun updateItemSubtitle(item: ListWithSubtitleAdapter.ListItem) {
+    fun updateItemSubtitle(item: ListWithSubtitleAdapter.ListItemWithSubtitle) {
         repository.updateItemSubtitle(item)
         loadItems()
     }
 
-    fun updateItemCheck(item: ListWithSubtitleAdapter.ListItem) {
+    fun updateItemCheck(item: ListWithSubtitleAdapter.ListItemWithSubtitle) {
         repository.updateItemCheck(item)
         loadItems()
     }
@@ -36,8 +36,8 @@ class ToDoViewModel(
         loadItems()
     }
 
-    fun addItem(title: String, subtitle: String) {
-        repository.addItem(title, subtitle)
+    fun addItem(title: String, date: Long?) {
+        repository.addItem(title, date)
         loadItems()
     }
 }

@@ -15,15 +15,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.mysupermarketlist.domain.model.ListWithSubtitleAdapter
+import com.example.mysupermarketlist.ui.components.DatePickerField
 
 @Composable
 fun EditItemDialog(
-    item: ListWithSubtitleAdapter.ListItem,
+    item: ListWithSubtitleAdapter.ListItemWithSubtitle,
     onDismiss: () -> Unit,
-    onSave: (ListWithSubtitleAdapter.ListItem) -> Unit
+    onSave: (ListWithSubtitleAdapter.ListItemWithSubtitle) -> Unit
 ) {
     var title by remember { mutableStateOf(item.title) }
-    var subtitle by remember { mutableStateOf(item.subtitle ?: "") }
+
+    var date by remember {
+        mutableStateOf(item.date)
+    }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -33,23 +37,26 @@ fun EditItemDialog(
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
-                    label = { Text("Title") },
-                    enabled = false
+                    label = { Text("Title") }
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                OutlinedTextField(
-                    value = subtitle,
-                    onValueChange = { subtitle = it },
-                    label = { Text("Note") }
+                DatePickerField(
+                    selectedDate = date,
+                    onDateSelected = { date = it }
                 )
             }
         },
         confirmButton = {
             TextButton(
                 onClick = {
-                    onSave(item.copy(title = title, subtitle = subtitle))
+                    onSave(
+                        item.copy(
+                            title = title,
+                            date = date
+                        )
+                    )
                 }
             ) {
                 Text("Save")
