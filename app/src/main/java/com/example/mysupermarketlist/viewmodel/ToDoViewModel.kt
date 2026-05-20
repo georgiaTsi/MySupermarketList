@@ -5,7 +5,7 @@ import androidx.lifecycle.ViewModel
 import com.example.mysupermarketlist.data.repository.ToDoRepository
 import com.example.mysupermarketlist.domain.model.ListWithSubtitleAdapter
 
-class ToDoViewModel(
+open class ToDoViewModel(
     private val repository: ToDoRepository
 ) : ViewModel() {
 

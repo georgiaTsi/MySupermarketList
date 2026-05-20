@@ -10,9 +10,11 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
 
@@ -28,10 +30,12 @@ fun FabButtons(
         verticalArrangement = Arrangement.Bottom,
         horizontalAlignment = Alignment.End
     ) {
-        FloatingActionButton(
+        FilledTonalButton(
             onClick = onAdd
         ) {
             Icon(Icons.Filled.Add, contentDescription = "Add")
+            Spacer(modifier = Modifier.width(8.dp))
+            Text("Add")
         }
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -43,5 +47,16 @@ fun FabButtons(
             Spacer(modifier = Modifier.width(8.dp))
             Text("Clear")
         }
+    }
+}
+
+@Preview
+@Composable
+fun FabsButtonPreview() {
+    MaterialTheme {
+        FabButtons(
+            onAdd = { },
+            onDelete = { }
+        )
     }
 }

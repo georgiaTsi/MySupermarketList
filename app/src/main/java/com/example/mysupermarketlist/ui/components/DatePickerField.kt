@@ -20,7 +20,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.mysupermarketlist.ui.components.dialogs.AddItemWithSubtitleDialog
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
