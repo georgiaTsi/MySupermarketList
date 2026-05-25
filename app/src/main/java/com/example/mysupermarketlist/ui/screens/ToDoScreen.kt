@@ -10,7 +10,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.mysupermarketlist.domain.model.ListWithSubtitleAdapter
+import com.example.mysupermarketlist.data.model.ListItemWithSubtitle
 import com.example.mysupermarketlist.ui.components.FabButtons
 import com.example.mysupermarketlist.ui.components.dialogs.AddItemWithSubtitleDialog
 import com.example.mysupermarketlist.ui.components.recycler.ItemsWithSubtitleList
@@ -29,10 +29,10 @@ fun ToDoScreen(viewModel: ToDoViewModel) {
 
 @Composable
 fun ToDoScreenContent(
-    list: List<ListWithSubtitleAdapter.ListItemWithSubtitle>,
+    list: List<ListItemWithSubtitle>,
     onAdd: (String, Long?) -> Unit,
-    onUpdate: (ListWithSubtitleAdapter.ListItemWithSubtitle) -> Unit,
-    onUpdateCheck: (ListWithSubtitleAdapter.ListItemWithSubtitle) -> Unit,
+    onUpdate: (ListItemWithSubtitle) -> Unit,
+    onUpdateCheck: (ListItemWithSubtitle) -> Unit,
     onDelete: () -> Unit
 ) {
     var showDialog by remember { mutableStateOf(false) }
@@ -71,19 +71,19 @@ fun ToDoScreenPreview() {
     val now = System.currentTimeMillis()
 
     val fakeList = listOf(
-        ListWithSubtitleAdapter.ListItemWithSubtitle(
+        ListItemWithSubtitle(
             id = 1,
             title = "Milk",
             date = now,
             isChecked = false
         ),
-        ListWithSubtitleAdapter.ListItemWithSubtitle(
+        ListItemWithSubtitle(
             id = 2,
             title = "Overdue",
             date = now - 86_400_000,
             isChecked = false
         ),
-        ListWithSubtitleAdapter.ListItemWithSubtitle(
+        ListItemWithSubtitle(
             id = 3,
             title = "Future",
             date = now + 86_400_000,

@@ -15,11 +15,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.mysupermarketlist.domain.model.ListAdapter
+import com.example.mysupermarketlist.data.model.ListItem
 
 @Composable
 fun ItemRow(
-    item: ListAdapter.ListItem,
+    item: ListItem,
     onClick: () -> Unit
 ) {
     Card(

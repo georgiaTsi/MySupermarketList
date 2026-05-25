@@ -14,14 +14,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.mysupermarketlist.domain.model.ListWithSubtitleAdapter
+import com.example.mysupermarketlist.data.model.ListItemWithSubtitle
 import com.example.mysupermarketlist.ui.components.DatePickerField
 
 @Composable
 fun EditItemDialog(
-    item: ListWithSubtitleAdapter.ListItemWithSubtitle,
+    item: ListItemWithSubtitle,
     onDismiss: () -> Unit,
-    onSave: (ListWithSubtitleAdapter.ListItemWithSubtitle) -> Unit
+    onSave: (ListItemWithSubtitle) -> Unit
 ) {
     var title by remember { mutableStateOf(item.title) }
 

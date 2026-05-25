@@ -2,14 +2,14 @@ package com.example.mysupermarketlist.viewmodel
 
 import androidx.compose.runtime.mutableStateListOf
 import androidx.lifecycle.ViewModel
+import com.example.mysupermarketlist.data.model.ListItemWithSubtitle
 import com.example.mysupermarketlist.data.repository.ToDoRepository
-import com.example.mysupermarketlist.domain.model.ListWithSubtitleAdapter
 
 open class ToDoViewModel(
     private val repository: ToDoRepository
 ) : ViewModel() {
 
-    var list = mutableStateListOf<ListWithSubtitleAdapter.ListItemWithSubtitle>()
+    var list = mutableStateListOf<ListItemWithSubtitle>()
         private set
 
     init {
@@ -25,7 +25,7 @@ open class ToDoViewModel(
 
         list.addAll(
             items.sortedWith(
-                compareBy<ListWithSubtitleAdapter.ListItemWithSubtitle> {
+                compareBy<ListItemWithSubtitle> {
 
                     // 1. Αν είναι overdue → πάνω
                     if (it.date != null && it.date <= now && it.date != 0L) {
@@ -46,12 +46,12 @@ open class ToDoViewModel(
         )
     }
 
-    fun updateItemSubtitle(item: ListWithSubtitleAdapter.ListItemWithSubtitle) {
+    fun updateItemSubtitle(item: ListItemWithSubtitle) {
         repository.updateItemSubtitle(item)
         loadItems()
     }
 
-    fun updateItemCheck(item: ListWithSubtitleAdapter.ListItemWithSubtitle) {
+    fun updateItemCheck(item: ListItemWithSubtitle) {
         repository.updateItemCheck(item)
         loadItems()
     }

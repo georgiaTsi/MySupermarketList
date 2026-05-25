@@ -5,7 +5,7 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import android.provider.BaseColumns
-import com.example.mysupermarketlist.domain.model.ListWithSubtitleAdapter
+import com.example.mysupermarketlist.data.model.ListItemWithSubtitle
 
 class ToDoDatabaseHelper(context: Context) {
 
@@ -23,7 +23,7 @@ class ToDoDatabaseHelper(context: Context) {
         db?.insert(ToDoList.ToDoEntry.TABLE_NAME, null, values)
     }
 
-    fun readFromDatabase(): MutableList<ListWithSubtitleAdapter.ListItemWithSubtitle> {
+    fun readFromDatabase(): MutableList<ListItemWithSubtitle> {
         val db = dbHelper.readableDatabase
 
         val cursor = db.query(
@@ -41,7 +41,7 @@ class ToDoDatabaseHelper(context: Context) {
         val subtitleIndex = cursor.getColumnIndexOrThrow(ToDoList.ToDoEntry.COLUMN_NAME_DATE)
         val checkedIndex = cursor.getColumnIndexOrThrow(ToDoList.ToDoEntry.COLUMN_NAME_ISCHECKED)
 
-        val items = mutableListOf<ListWithSubtitleAdapter.ListItemWithSubtitle>()
+        val items = mutableListOf<ListItemWithSubtitle>()
 
         while (cursor.moveToNext()) {
             val id = cursor.getLong(idIndex)
@@ -49,7 +49,7 @@ class ToDoDatabaseHelper(context: Context) {
             val subtitle = cursor.getLong(subtitleIndex)
             val isChecked = cursor.getInt(checkedIndex) == 1
 
-            items.add(ListWithSubtitleAdapter.ListItemWithSubtitle(id, title, subtitle, isChecked))
+            items.add(ListItemWithSubtitle(id, title, subtitle, isChecked))
         }
 
         cursor.close()
@@ -66,7 +66,7 @@ class ToDoDatabaseHelper(context: Context) {
         )
     }
 
-    fun updateItemDateDatabase(item: ListWithSubtitleAdapter.ListItemWithSubtitle) {
+    fun updateItemDateDatabase(item: ListItemWithSubtitle) {
         val db = dbHelper.writableDatabase
 
         val values = ContentValues().apply {
@@ -83,7 +83,7 @@ class ToDoDatabaseHelper(context: Context) {
         )
     }
 
-    fun updateItemCheckDatabase(item: ListWithSubtitleAdapter.ListItemWithSubtitle){
+    fun updateItemCheckDatabase(item: ListItemWithSubtitle){
         val db = dbHelper.writableDatabase
 
         val values = ContentValues().apply {

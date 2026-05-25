@@ -5,7 +5,7 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import android.provider.BaseColumns
-import com.example.mysupermarketlist.domain.model.ListAdapter
+import com.example.mysupermarketlist.data.model.ListItem
 
 class SupermarketDatabaseHelper(private val context: Context) {
 
@@ -24,7 +24,7 @@ class SupermarketDatabaseHelper(private val context: Context) {
         db?.insert(SupermarketList.SupermarketEntry.TABLE_NAME, null, values)
     }
 
-    fun readFromDatabase() : MutableList<ListAdapter.ListItem> {
+    fun readFromDatabase() : MutableList<ListItem> {
         val db = dbHelper.readableDatabase
 
         val cursor = db.query(
@@ -40,19 +40,19 @@ class SupermarketDatabaseHelper(private val context: Context) {
         val titleIndex = cursor.getColumnIndexOrThrow(SupermarketList.SupermarketEntry.COLUMMN_NAME_TITLE)
         val checkedIndex = cursor.getColumnIndexOrThrow(SupermarketList.SupermarketEntry.COLUMN_NAME_ISCHECKED)
 
-        val items = mutableListOf<ListAdapter.ListItem>()
+        val items = mutableListOf<ListItem>()
         while(cursor.moveToNext()){
             val title: String = cursor.getString(titleIndex)
             val isChecked = cursor.getInt(checkedIndex) == 1
 
-            items.add(ListAdapter.ListItem(title, isChecked))
+            items.add(ListItem(title, isChecked))
         }
         cursor.close()
 
         return items
     }
 
-    fun readFromDatabaseOther() : MutableList<ListAdapter.ListItem> {
+    fun readFromDatabaseOther() : MutableList<ListItem> {
         val db = dbHelper.readableDatabase
 
         val cursor = db.query(
@@ -65,7 +65,7 @@ class SupermarketDatabaseHelper(private val context: Context) {
             null
         )
 
-        val items = mutableListOf<ListAdapter.ListItem>()
+        val items = mutableListOf<ListItem>()
 
         val titleIndex = cursor.getColumnIndexOrThrow(SupermarketList.SupermarketEntry.COLUMMN_NAME_TITLE)
         val checkedIndex = cursor.getColumnIndexOrThrow(SupermarketList.SupermarketEntry.COLUMN_NAME_ISCHECKED)
@@ -74,7 +74,7 @@ class SupermarketDatabaseHelper(private val context: Context) {
             val title: String = cursor.getString(titleIndex)
             val isChecked = cursor.getInt(checkedIndex) == 1
 
-            items.add(ListAdapter.ListItem(title, isChecked))
+            items.add(ListItem(title, isChecked))
         }
         cursor.close()
 
@@ -91,7 +91,7 @@ class SupermarketDatabaseHelper(private val context: Context) {
         )
     }
 
-    fun updateDatabase(item: ListAdapter.ListItem){
+    fun updateDatabase(item: ListItem){
         val db = dbHelper.writableDatabase
 
         val values = ContentValues().apply {

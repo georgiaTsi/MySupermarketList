@@ -32,7 +32,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.mysupermarketlist.domain.model.ListWithSubtitleAdapter
+import com.example.mysupermarketlist.data.model.ListItemWithSubtitle
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -40,10 +40,10 @@ import java.util.Locale
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun ItemRowWithSubtitle(
-    item: ListWithSubtitleAdapter.ListItemWithSubtitle,
+    item: ListItemWithSubtitle,
     onClick: () -> Unit,
-    onCheckedChange: (ListWithSubtitleAdapter.ListItemWithSubtitle) -> Unit,
-    onEdit: (ListWithSubtitleAdapter.ListItemWithSubtitle) -> Unit
+    onCheckedChange: (ListItemWithSubtitle) -> Unit,
+    onEdit: (ListItemWithSubtitle) -> Unit
 ) {
 
     val now = System.currentTimeMillis()
@@ -158,21 +158,21 @@ fun ItemRowWithSubtitlePreview() {
     val itemPast = now - 1 * DAY_IN_MILLIS
     val itemFuture = now + 1 * DAY_IN_MILLIS
 
-    val sampleItemChecked = ListWithSubtitleAdapter.ListItemWithSubtitle(
+    val sampleItemChecked = ListItemWithSubtitle(
         id = 1,
         title = "Title checked",
         date = itemPast,
         isChecked = true
     )
 
-    val sampleItemUnchecked = ListWithSubtitleAdapter.ListItemWithSubtitle(
+    val sampleItemUnchecked = ListItemWithSubtitle(
         id = 2,
         title = "Title unchecked",
         date = now,
         isChecked = false
     )
 
-    val sampleItemFuture = ListWithSubtitleAdapter.ListItemWithSubtitle(
+    val sampleItemFuture = ListItemWithSubtitle(
         id = 3,
         title = "Title future",
         date = itemFuture,

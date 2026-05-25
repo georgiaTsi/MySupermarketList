@@ -2,17 +2,17 @@ package com.example.mysupermarketlist.viewmodel
 
 import androidx.compose.runtime.mutableStateListOf
 import androidx.lifecycle.ViewModel
-import com.example.mysupermarketlist.domain.model.ListAdapter
+import com.example.mysupermarketlist.data.model.ListItem
 import com.example.mysupermarketlist.data.repository.SupermarketListRepository
 
 class SupermarketListViewModel(
     private val repository: SupermarketListRepository
 ) : ViewModel() {
 
-    var firstList = mutableStateListOf<ListAdapter.ListItem>()
+    var firstList = mutableStateListOf<ListItem>()
         private set
 
-    var secondList = mutableStateListOf<ListAdapter.ListItem>()
+    var secondList = mutableStateListOf<ListItem>()
         private set
 
     init {
@@ -27,7 +27,7 @@ class SupermarketListViewModel(
         secondList.addAll(repository.getSecondItems())
     }
 
-    fun updateItem(item: ListAdapter.ListItem) {
+    fun updateItem(item: ListItem) {
         repository.updateItem(item)
         loadItems()
     }

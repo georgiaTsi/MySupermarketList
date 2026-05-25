@@ -9,17 +9,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.mysupermarketlist.domain.model.ListWithSubtitleAdapter
+import com.example.mysupermarketlist.data.model.ListItemWithSubtitle
 import com.example.mysupermarketlist.ui.components.ItemRowWithSubtitle
 import com.example.mysupermarketlist.ui.components.dialogs.EditItemDialog
 
 @Composable
 fun ItemsWithSubtitleList(
-    items: List<ListWithSubtitleAdapter.ListItemWithSubtitle>,
-    onUpdate: (ListWithSubtitleAdapter.ListItemWithSubtitle) -> Unit,
-    onUpdateCheck: (ListWithSubtitleAdapter.ListItemWithSubtitle) -> Unit
+    items: List<ListItemWithSubtitle>,
+    onUpdate: (ListItemWithSubtitle) -> Unit,
+    onUpdateCheck: (ListItemWithSubtitle) -> Unit
 ) {
-    var selectedItem by remember { mutableStateOf<ListWithSubtitleAdapter.ListItemWithSubtitle?>(null) }
+    var selectedItem by remember { mutableStateOf<ListItemWithSubtitle?>(null) }
 
     LazyColumn {
         items(items) { item ->
@@ -55,19 +55,19 @@ fun ItemsWithSubtitleListPreview() {
     val now = System.currentTimeMillis()
 
     val fakeItems = listOf(
-        ListWithSubtitleAdapter.ListItemWithSubtitle(
+        ListItemWithSubtitle(
             id = 1,
             title = "Milk",
             date = now,
             isChecked = false
         ),
-        ListWithSubtitleAdapter.ListItemWithSubtitle(
+        ListItemWithSubtitle(
             id = 2,
             title = "Overdue item",
             date = now - 86_400_000,
             isChecked = false
         ),
-        ListWithSubtitleAdapter.ListItemWithSubtitle(
+        ListItemWithSubtitle(
             id = 3,
             title = "Checked item",
             date = now + 86_400_000,
