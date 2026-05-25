@@ -66,16 +66,6 @@ class ToDoDatabaseHelper(context: Context) {
         )
     }
 
-    fun deleteItem(item: ListWithSubtitleAdapter.ListItemWithSubtitle) {
-        val db = dbHelper.writableDatabase
-
-        db.delete(
-            ToDoList.ToDoEntry.TABLE_NAME,
-            "_id = ?",
-            arrayOf(item.id.toString())
-        )
-    }
-
     fun updateItemDateDatabase(item: ListWithSubtitleAdapter.ListItemWithSubtitle) {
         val db = dbHelper.writableDatabase
 

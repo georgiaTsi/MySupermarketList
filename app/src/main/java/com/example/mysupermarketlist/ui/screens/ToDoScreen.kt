@@ -1,21 +1,19 @@
 package com.example.mysupermarketlist.ui.screens
 
-import com.example.mysupermarketlist.ui.components.recycler.ItemsWithSubtitleList
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.mysupermarketlist.data.repository.ToDoRepository
 import com.example.mysupermarketlist.domain.model.ListWithSubtitleAdapter
-import com.example.mysupermarketlist.ui.components.dialogs.AddItemWithSubtitleDialog
 import com.example.mysupermarketlist.ui.components.FabButtons
+import com.example.mysupermarketlist.ui.components.dialogs.AddItemWithSubtitleDialog
+import com.example.mysupermarketlist.ui.components.recycler.ItemsWithSubtitleList
 import com.example.mysupermarketlist.viewmodel.ToDoViewModel
 
 @Composable
@@ -65,7 +63,6 @@ fun ToDoScreenContent(
         )
     }
 }
-
 
 @Preview(showBackground = true)
 @Composable

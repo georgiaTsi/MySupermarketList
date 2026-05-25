@@ -28,11 +28,11 @@ open class ToDoViewModel(
                 compareBy<ListWithSubtitleAdapter.ListItemWithSubtitle> {
 
                     // 1. Αν είναι overdue → πάνω
-                    if (it.date != null && it.date <= now) {
+                    if (it.date != null && it.date <= now && it.date != 0L) {
                         0
                     }
                     // 2. Αν έχει ημερομηνία → μετά
-                    else if (it.date != null) {
+                    else if (it.date != null && it.date != 0L) {
                         1
                     }
                     // 3. Αν δεν έχει ημερομηνία → τελευταία
