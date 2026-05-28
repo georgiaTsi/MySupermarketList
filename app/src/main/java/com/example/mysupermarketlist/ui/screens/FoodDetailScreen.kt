@@ -42,7 +42,6 @@ fun FoodDetailScreen(recipe: Recipe, viewModel: FoodRecipesViewModel) {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // ✅ ΥΛΙΚΑ
         Text("Υλικά:", fontSize = 18.sp)
 
         recipe.ingredients.forEach {
@@ -51,7 +50,6 @@ fun FoodDetailScreen(recipe: Recipe, viewModel: FoodRecipesViewModel) {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // ✅ ΒΗΜΑΤΑ
         Text("Βήματα:", fontSize = 18.sp)
 
         recipe.steps.forEach { step ->

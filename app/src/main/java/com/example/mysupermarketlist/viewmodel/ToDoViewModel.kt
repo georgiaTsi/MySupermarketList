@@ -26,24 +26,24 @@ open class ToDoViewModel(
         list.addAll(
             items.sortedWith(
                 compareBy<ListItemWithSubtitle> {
-
-                    // 1. Αν είναι overdue → πάνω
-                    if (it.date != null && it.date <= now && it.date != 0L) {
-                        0
+                    when {
+                        it.isOverdue(now) -> 0
+                        it.date != null && it.date != 0L -> 1
+                        else -> 2
                     }
-                    // 2. Αν έχει ημερομηνία → μετά
-                    else if (it.date != null && it.date != 0L) {
-                        1
-                    }
-                    // 3. Αν δεν έχει ημερομηνία → τελευταία
-                    else {
-                        2
-                    }
-                }.thenBy {
-                    it.date ?: Long.MAX_VALUE
                 }
+                    .thenBy {
+                        if (it.isOverdue(now)) it.isChecked else false
+                    }
+                    .thenBy {
+                        it.date ?: Long.MAX_VALUE
+                    }
             )
         )
+    }
+
+    private fun ListItemWithSubtitle.isOverdue(now: Long): Boolean {
+        return date != null && date != 0L && date <= now
     }
 
     fun updateItemSubtitle(item: ListItemWithSubtitle) {
