@@ -27,7 +27,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.mysupermarketlist.ui.components.DatePickerField
-import com.example.mysupermarketlist.ui.screens.MainScreen
 
 @Composable
 fun AddItemWithSubtitleDialog(
@@ -99,7 +98,7 @@ fun AddItemWithSubtitleDialogPreview() {
     MaterialTheme {
         AddItemWithSubtitleDialog(
             onDismiss = {},
-            onAdd = { t, s -> {}}
+            onAdd = { _, _ -> run {} }
         )
     }
 }
