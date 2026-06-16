@@ -37,4 +37,5 @@ sealed class Screen(val route: String) {
     }
     data object ToDo : Screen("to_do")
     data object Links : Screen("links")
+    data object Contacts : Screen("contacts")
 }

@@ -3,7 +3,9 @@ package com.example.mysupermarketlist.ui.screens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -19,7 +21,8 @@ fun MainScreen(
     onFoodClick: () -> Unit,
     onSupermarketClick: () -> Unit,
     onToDoClick: () -> Unit,
-    onLinkClick:() -> Unit
+    onLinkClick:() -> Unit,
+    onContactsClick:() -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -59,6 +62,20 @@ fun MainScreen(
                 modifier = Modifier.weight(1f)
             )
         }
+
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            IconCard(
+                painter = painterResource(R.drawable.ic_contacts),
+                onClick = onContactsClick,
+                modifier = Modifier.weight(1f)
+            )
+
+            Spacer(
+                modifier = Modifier.weight(1f)
+            )
+        }
     }
 }
 
@@ -70,7 +87,8 @@ fun MainScreenPreview() {
             onFoodClick = {},
             onSupermarketClick = {},
             onToDoClick = {},
-            onLinkClick = {}
+            onLinkClick = {},
+            onContactsClick = {}
         )
     }
 }

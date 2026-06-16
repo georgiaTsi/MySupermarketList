@@ -13,16 +13,21 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.example.mysupermarketlist.Screen
+import com.example.mysupermarketlist.data.local.ContactsDatabaseHelper
 import com.example.mysupermarketlist.data.local.SupermarketDatabaseHelper
 import com.example.mysupermarketlist.data.local.ToDoDatabaseHelper
+import com.example.mysupermarketlist.data.repository.ContactsRepository
 import com.example.mysupermarketlist.data.repository.FoodRecipesRepository
 import com.example.mysupermarketlist.data.repository.LinksRepository
 import com.example.mysupermarketlist.data.repository.SupermarketListRepository
 import com.example.mysupermarketlist.data.repository.ToDoRepository
+import com.example.mysupermarketlist.ui.screens.ContactsScreen
 import com.example.mysupermarketlist.ui.screens.FoodDetailScreen
 import com.example.mysupermarketlist.ui.screens.FoodScreen
 import com.example.mysupermarketlist.ui.screens.LinksScreen
 import com.example.mysupermarketlist.ui.screens.ToDoScreen
+import com.example.mysupermarketlist.viewmodel.ContactsViewModel
+import com.example.mysupermarketlist.viewmodel.ContactsViewModelFactory
 import com.example.mysupermarketlist.viewmodel.FoodRecipesViewModel
 import com.example.mysupermarketlist.viewmodel.FoodViewModelFactory
 import com.example.mysupermarketlist.viewmodel.LinksViewModel
@@ -45,6 +50,10 @@ fun AppNavigation() {
     val toDoRepository = remember { ToDoRepository(toDoDbHelper) }
     val toDoFactory = remember { ToDoViewModelFactory(toDoRepository) }
 
+    val contactsDbHelper = remember { ContactsDatabaseHelper(context) }
+    val contactsRepository = remember { ContactsRepository(contactsDbHelper) }
+    val contactsFactory = remember { ContactsViewModelFactory(contactsRepository) }
+
     NavHost(navController = navController, startDestination = "main") {
 
         composable(Screen.Main.route) {
@@ -52,7 +61,8 @@ fun AppNavigation() {
                 onFoodClick = { navController.navigate(Screen.Food.route) },
                 onSupermarketClick = { navController.navigate(Screen.Supermarket.route) },
                 onToDoClick = { navController.navigate(Screen.ToDo.route) },
-                onLinkClick = { navController.navigate(Screen.Links.route) }
+                onLinkClick = { navController.navigate(Screen.Links.route) },
+                onContactsClick = { navController.navigate(Screen.Contacts.route) }
             )
         }
 
@@ -112,6 +122,12 @@ fun AppNavigation() {
                     context.startActivity(intent)
                 }
             }
+        }
+
+        composable(Screen.Contacts.route) {
+            val viewModel: ContactsViewModel = viewModel(factory = contactsFactory)
+
+            ContactsScreen(viewModel)
         }
     }
 }
