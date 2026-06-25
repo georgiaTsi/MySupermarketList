@@ -5,6 +5,8 @@ import android.net.Uri
 import com.example.mysupermarketlist.ui.screens.SupermarketListScreen
 import com.example.mysupermarketlist.ui.screens.MainScreen
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -14,17 +16,20 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.example.mysupermarketlist.Screen
 import com.example.mysupermarketlist.data.local.ContactsDatabaseHelper
+import com.example.mysupermarketlist.data.local.ListDatabaseHelper
 import com.example.mysupermarketlist.data.local.SupermarketDatabaseHelper
 import com.example.mysupermarketlist.data.local.ToDoDatabaseHelper
 import com.example.mysupermarketlist.data.repository.ContactsRepository
 import com.example.mysupermarketlist.data.repository.FoodRecipesRepository
 import com.example.mysupermarketlist.data.repository.LinksRepository
+import com.example.mysupermarketlist.data.repository.ListRepository
 import com.example.mysupermarketlist.data.repository.SupermarketListRepository
 import com.example.mysupermarketlist.data.repository.ToDoRepository
 import com.example.mysupermarketlist.ui.screens.ContactsScreen
 import com.example.mysupermarketlist.ui.screens.FoodDetailScreen
 import com.example.mysupermarketlist.ui.screens.FoodScreen
 import com.example.mysupermarketlist.ui.screens.LinksScreen
+import com.example.mysupermarketlist.ui.screens.ListScreen
 import com.example.mysupermarketlist.ui.screens.ToDoScreen
 import com.example.mysupermarketlist.viewmodel.ContactsViewModel
 import com.example.mysupermarketlist.viewmodel.ContactsViewModelFactory
@@ -32,6 +37,8 @@ import com.example.mysupermarketlist.viewmodel.FoodRecipesViewModel
 import com.example.mysupermarketlist.viewmodel.FoodViewModelFactory
 import com.example.mysupermarketlist.viewmodel.LinksViewModel
 import com.example.mysupermarketlist.viewmodel.LinksViewModelFactory
+import com.example.mysupermarketlist.viewmodel.ListViewModel
+import com.example.mysupermarketlist.viewmodel.ListViewModelFactory
 import com.example.mysupermarketlist.viewmodel.SupermarketListViewModel
 import com.example.mysupermarketlist.viewmodel.SupermarketViewModelFactory
 import com.example.mysupermarketlist.viewmodel.ToDoViewModel
@@ -54,6 +61,10 @@ fun AppNavigation() {
     val contactsRepository = remember { ContactsRepository(contactsDbHelper) }
     val contactsFactory = remember { ContactsViewModelFactory(contactsRepository) }
 
+    val listDbHelper = remember { ListDatabaseHelper(context) }
+    val listRepository = remember { ListRepository(listDbHelper) }
+    val listFactory = remember { ListViewModelFactory(listRepository) }
+
     NavHost(navController = navController, startDestination = "main") {
 
         composable(Screen.Main.route) {
@@ -62,7 +73,8 @@ fun AppNavigation() {
                 onSupermarketClick = { navController.navigate(Screen.Supermarket.route) },
                 onToDoClick = { navController.navigate(Screen.ToDo.route) },
                 onLinkClick = { navController.navigate(Screen.Links.route) },
-                onContactsClick = { navController.navigate(Screen.Contacts.route) }
+                onContactsClick = { navController.navigate(Screen.Contacts.route) },
+                onListClick = { navController.navigate(Screen.List.route) }
             )
         }
 
@@ -128,6 +140,23 @@ fun AppNavigation() {
             val viewModel: ContactsViewModel = viewModel(factory = contactsFactory)
 
             ContactsScreen(viewModel)
+        }
+
+        composable(Screen.List.route) {
+
+            val viewModel: ListViewModel = viewModel(factory = listFactory)
+            val lists by viewModel.lists.collectAsState()
+
+            ListScreen(
+                lists = lists,
+                onToggle = { viewModel.toggleItem(it) },
+                onAddList = { title ->
+                    viewModel.addList(title) },
+                onAddItemToList = { title, id ->
+                    viewModel.addItem(id, title)
+                },
+                onDelete = { viewModel.deleteItem(it) }
+            )
         }
     }
 }

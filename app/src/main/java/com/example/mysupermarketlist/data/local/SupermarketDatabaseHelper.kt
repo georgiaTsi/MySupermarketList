@@ -45,7 +45,7 @@ class SupermarketDatabaseHelper(private val context: Context) {
             val title: String = cursor.getString(titleIndex)
             val isChecked = cursor.getInt(checkedIndex) == 1
 
-            items.add(ListItem(title, isChecked))
+            items.add(ListItem(title = title, isChecked = isChecked))
         }
         cursor.close()
 
@@ -74,7 +74,7 @@ class SupermarketDatabaseHelper(private val context: Context) {
             val title: String = cursor.getString(titleIndex)
             val isChecked = cursor.getInt(checkedIndex) == 1
 
-            items.add(ListItem(title, isChecked))
+            items.add(ListItem(title = title, isChecked = isChecked))
         }
         cursor.close()
 

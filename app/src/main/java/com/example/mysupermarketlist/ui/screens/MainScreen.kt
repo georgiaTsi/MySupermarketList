@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -22,7 +21,8 @@ fun MainScreen(
     onSupermarketClick: () -> Unit,
     onToDoClick: () -> Unit,
     onLinkClick:() -> Unit,
-    onContactsClick:() -> Unit
+    onContactsClick:() -> Unit,
+    onListClick:() -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -72,9 +72,15 @@ fun MainScreen(
                 modifier = Modifier.weight(1f)
             )
 
-            Spacer(
+            IconCard(
+                painter = painterResource(R.drawable.ic_list),
+                onClick = onListClick,
                 modifier = Modifier.weight(1f)
             )
+
+//            Spacer(
+//                modifier = Modifier.weight(1f)
+//            )
         }
     }
 }
@@ -88,7 +94,8 @@ fun MainScreenPreview() {
             onSupermarketClick = {},
             onToDoClick = {},
             onLinkClick = {},
-            onContactsClick = {}
+            onContactsClick = {},
+            onListClick = {}
         )
     }
 }
