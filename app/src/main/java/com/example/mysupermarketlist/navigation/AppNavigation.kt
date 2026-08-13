@@ -155,7 +155,10 @@ fun AppNavigation() {
                 onAddItemToList = { title, id ->
                     viewModel.addItem(id, title)
                 },
-                onDelete = { viewModel.deleteItem(it) }
+                onDelete = { viewModel.deleteItem(it) },
+                onEdit = { id, title ->
+                    viewModel.renameList(id, title)
+                }
             )
         }
     }

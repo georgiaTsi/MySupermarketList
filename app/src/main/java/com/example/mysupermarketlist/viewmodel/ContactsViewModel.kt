@@ -35,11 +35,11 @@ class ContactsViewModel(
         _contacts.value = newContacts
     }
 
-    fun updateRight() {
+    fun updateRight(value: Long) {
         val current = _contacts.value ?: Contacts(0, 0, 0)
 
         val newContacts = Contacts(
-            current.right + 1,
+            value,
             current.left,
             current.lastUpdatedDate
         )
@@ -48,12 +48,12 @@ class ContactsViewModel(
         _contacts.value = newContacts
     }
 
-    fun updateLeft() {
+    fun updateLeft(value: Long) {
         val current = _contacts.value ?: Contacts(0, 0, 0)
 
         val newContacts = Contacts(
             current.right,
-            current.left + 1,
+            value,
             current.lastUpdatedDate
         )
 

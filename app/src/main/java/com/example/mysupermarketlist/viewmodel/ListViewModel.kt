@@ -74,6 +74,10 @@ class ListViewModel(
         }
     }
 
+    fun renameList(id: Long, title: String) {
+        repository.renameList(id, title)
+    }
+
     // =========================
     // ITEMS
     // =========================

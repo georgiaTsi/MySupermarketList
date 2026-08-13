@@ -14,4 +14,5 @@ class ListRepository(
     fun updateItem(id: Long, title: String, isChecked: Boolean) = dbHelper.updateItem(id, title, isChecked)
     fun updateItemChecked(id: Long, isChecked: Boolean) = dbHelper.updateItemChecked(id, isChecked)
     fun deleteItem(id: Long) = dbHelper.deleteItem(id)
+    fun renameList(id: Long, title: String) = dbHelper.renameList(id, title)
 }

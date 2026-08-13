@@ -134,6 +134,21 @@ class ListDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_
         db.delete(TABLE_ITEM, "$COL_ITEM_ID=?", arrayOf(id.toString()))
     }
 
+    fun renameList(id: Long, title: String) {
+        val db = writableDatabase
+
+        val values = ContentValues().apply {
+            put(COL_LIST_TITLE, title)
+        }
+
+        db.update(
+            TABLE_LIST,
+            values,
+            "$COL_LIST_ID=?",
+            arrayOf(id.toString())
+        )
+    }
+
     companion object {
         const val DATABASE_VERSION = 1
         const val DATABASE_NAME = "List.db"

@@ -5,10 +5,17 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -23,9 +30,14 @@ fun ListScreen(
     onToggle: (ListItem) -> Unit,
     onAddList: (String) -> Unit,
     onAddItemToList: (String, Long) -> Unit,
-    onDelete: (Long) -> Unit
+    onDelete: (Long) -> Unit,
+    onEdit: (Long, String) -> Unit
 ) {
     val expandedLists = remember { mutableStateMapOf<Long, Boolean>() }
+
+    var showEditDialog by remember { mutableStateOf(false) }
+    var editingListId by remember { mutableStateOf<Long?>(null) }
+    var editTitle by remember { mutableStateOf("") }
 
     Column {
         AddItemDialogNew(onAddList)
@@ -47,9 +59,59 @@ fun ListScreen(
                         expandedLists[list.id] = !isExpanded
                     },
                     onToggle = onToggle,
-                    onAdd = onAddItemToList
+                    onAdd = onAddItemToList,
+                    onEdit = { id ->
+                        editingListId = id
+                        editTitle = list.title
+                        showEditDialog = true
+                    },
+                    onDelete = onDelete
                 )
             }
+        }
+
+        if (showEditDialog) {
+            AlertDialog(
+                onDismissRequest = {
+                    showEditDialog = false
+                },
+                title = {
+                    Text("Rename List")
+                },
+                text = {
+                    OutlinedTextField(
+                        value = editTitle,
+                        onValueChange = {
+                            editTitle = it
+                        },
+                        label = {
+                            Text("List Name")
+                        },
+                        singleLine = true
+                    )
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            editingListId?.let { id ->
+                                onEdit(id, editTitle)
+                            }
+                            showEditDialog = false
+                        }
+                    ) {
+                        Text("Save")
+                    }
+                },
+                dismissButton = {
+                    TextButton(
+                        onClick = {
+                            showEditDialog = false
+                        }
+                    ) {
+                        Text("Cancel")
+                    }
+                }
+            )
         }
     }
 }
@@ -84,8 +146,9 @@ fun ListScreenPreview() {
             lists = fakeLists,
             onToggle = {},
             onAddList = { _ -> },
-            onAddItemToList = { _, _ -> }
-        ) {
-        }
+            onAddItemToList = { _, _ -> },
+            onDelete = { _ -> },
+            onEdit = { _, _ -> }
+        )
     }
 }
