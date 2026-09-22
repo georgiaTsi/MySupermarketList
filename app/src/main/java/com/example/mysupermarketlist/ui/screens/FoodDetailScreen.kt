@@ -94,7 +94,7 @@ private fun FoodDetailContent(
             )
         ) {
             Column(
-                modifier = Modifier.padding(20.dp),
+                modifier = Modifier.padding(10.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
 
@@ -112,13 +112,13 @@ private fun FoodDetailContent(
                     ) {
                         Text(
                             text = "•",
-                            style = MaterialTheme.typography.bodyLarge,
+                            style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.primary
                         )
 
                         Text(
                             text = ingredient,
-                            style = MaterialTheme.typography.bodyLarge
+                            style = MaterialTheme.typography.bodyMedium
                         )
                     }
                 }
@@ -137,7 +137,7 @@ private fun FoodDetailContent(
             )
         ) {
             Column(
-                modifier = Modifier.padding(20.dp),
+                modifier = Modifier.padding(10.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
 
@@ -147,8 +147,6 @@ private fun FoodDetailContent(
                     fontWeight = FontWeight.Bold
                 )
 
-                Spacer(modifier = Modifier.height(4.dp))
-
                 recipe.steps.forEach { step ->
 
                     Row(
@@ -157,8 +155,7 @@ private fun FoodDetailContent(
                             .clip(RoundedCornerShape(14.dp))
                             .clickable {
                                 onStepChecked(step)
-                            }
-                            .padding(vertical = 8.dp),
+                            },
                         verticalAlignment = Alignment.Top
                     ) {
 
@@ -169,12 +166,10 @@ private fun FoodDetailContent(
                             }
                         )
 
-                        Spacer(modifier = Modifier.width(8.dp))
-
                         Text(
                             text = step.text,
-                            modifier = Modifier.padding(top = 10.dp),
-                            style = MaterialTheme.typography.bodyLarge,
+                            modifier = Modifier.padding(top = 5.dp),
+                            style = MaterialTheme.typography.bodyMedium,
                             textDecoration = if (step.isChecked) {
                                 TextDecoration.LineThrough
                             } else {
